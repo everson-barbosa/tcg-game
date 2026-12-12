@@ -1,0 +1,23 @@
+{
+  "name": "tcg-game",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev -w @tcg-game/web\" \"npm run start:dev -w @tcg-game/api\"",
+    "build": "npm run build -w @tcg-game/domain && npm run build -w @tcg-game/cards && npm run build -w @tcg-game/engine && npm run build -w @tcg-game/api && npm run build -w @tcg-game/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "npm run format --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=11.0.0"
+  }
+}
